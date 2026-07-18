@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="text-align:center; color:gold; margin-top:30px;">
+    Update Perfume
+</h2>
+
+<div style="display:flex; justify-content:center; margin-top:30px;">
+
+    <form method="POST" enctype="multipart/form-data"
+          style="background:#111; padding:30px; border-radius:10px; width:400px; color:white;">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" style="
+            background:gold;
+            color:black;
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            font-weight:bold;
+            margin-top:10px;
+            cursor:pointer;
+        ">
+            Update
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

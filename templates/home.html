@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+.hero {
+    height: 90vh;
+    background: url("{% static 'images/Main.jpeg' %}") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: gold;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: gold;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 20px;
+    flex-wrap: wrap;
+    background: #0a0a0a;
+}
+
+.card {
+    width: 300px;
+    text-align: center;
+    color: white;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: gold;
+}
+
+.card p {
+    opacity: 0.8;
+}
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>Luxury Fragrance World</h1>
+        <p>
+            Discover signature perfumes that define elegance, confidence, and personality.
+        </p>
+
+        <a href="{% url 'perfumes' %}" class="btn">
+            Explore Collection
+        </a>
+    </div>
+</div>
+
+<!-- FEATURES SECTION -->
+<div class="features">
+
+    <div class="card">
+        <img src="{% static 'images/A1.jpeg' %}">
+        <h3>Premium Quality</h3>
+        <p>
+            Crafted with the finest ingredients, our perfumes deliver
+            long-lasting fragrance and unmatched luxury for every occasion.
+        </p>
+    </div>
+
+    <div class="card">
+        <img src="{% static 'images/A2.jpeg' %}">
+        <h3>Timeless Elegance</h3>
+        <p>
+            Designed for those who value sophistication, each fragrance
+            reflects grace, style, and refined personality.
+        </p>
+    </div>
+
+    <div class="card">
+        <img src="{% static 'images/A3.jpeg' %}">
+        <h3>Luxury Experience</h3>
+        <p>
+            Step into a world of premium scents that enhance your presence
+            and leave a lasting impression wherever you go.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}
